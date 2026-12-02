@@ -1,0 +1,174 @@
+/* 教科シートと一緒に動く、単元と章の表示領域 */
+.unit-folders {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  overflow: auto;
+  padding: 28px 48px 48px 28px;
+  color: #fff;
+  font-family: "Noto Sans JP", sans-serif;
+  pointer-events: auto;
+  animation: unit-folders-appear 180ms ease var(--tab-slide-duration, 600ms) both;
+}
+
+.unit-folders-heading {
+  margin-bottom: 24px;
+}
+
+.unit-folders-heading h2 {
+  margin: 0;
+  font-size: clamp(18px, 2vw, 24px);
+  overflow-wrap: anywhere;
+  text-shadow: 0 1px 3px rgba(55, 34, 20, 0.35);
+}
+
+.unit-folders-back {
+  margin: 0 0 14px;
+  padding: 8px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 7px;
+  background: rgba(55, 34, 20, 0.2);
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.unit-folders-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 130px), 1fr));
+  gap: 24px 18px;
+  max-width: 1100px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.unit-folder-button {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  padding: 8px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.unit-folder-button:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.unit-folder-button:focus-visible,
+.unit-folders-back:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+/* 奥側のタブと手前の面を重ねてファイルの形を作る */
+.unit-folder-icon {
+  position: relative;
+  display: block;
+  flex: none;
+  width: min(100%, 150px);
+  aspect-ratio: 1.35;
+  filter: drop-shadow(0 4px 3px rgba(73, 40, 9, 0.2));
+}
+
+.unit-folder-icon::before,
+.unit-folder-icon::after {
+  position: absolute;
+  content: "";
+}
+
+.unit-folder-icon::before {
+  inset: 0;
+  border-radius: 9px;
+  background: linear-gradient(#ffb916, #f3a000);
+  clip-path: polygon(0 0, 34% 0, 44% 17%, 100% 17%, 100% 100%, 0 100%);
+}
+
+.unit-folder-icon::after {
+  inset: 23% 0 0;
+  border: 1px solid #efa725;
+  border-radius: 8px;
+  background: linear-gradient(155deg, #ffeba4 0%, #ffdc72 48%, #ffc442 100%);
+  box-shadow: inset 0 3px rgba(255, 255, 255, 0.6), inset 0 -3px rgba(218, 139, 0, 0.25);
+}
+
+.unit-folder-name {
+  max-width: 100%;
+  font-weight: 700;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  text-align: center;
+  text-shadow: 0 1px 3px rgba(55, 34, 20, 0.5);
+}
+
+.unit-chapters {
+  display: grid;
+  gap: 12px;
+  max-width: 720px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.unit-chapter {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  border-radius: 8px;
+  background: #fffaf0;
+  box-shadow: 0 3px 8px rgba(55, 34, 20, 0.18);
+  color: #59483a;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.unit-chapter-icon {
+  flex: none;
+  width: 22px;
+  height: 28px;
+  border: 1px solid #d1bc94;
+  border-radius: 2px;
+  background: repeating-linear-gradient(#fff 0 6px, #e8dfce 7px 8px);
+}
+
+.unit-folders-empty {
+  margin: 0;
+  padding: 18px;
+  border-radius: 8px;
+  background: rgba(53, 37, 25, 0.2);
+}
+
+@keyframes unit-folders-appear {
+  from { opacity: 0; visibility: hidden; }
+  to { opacity: 1; visibility: visible; }
+}
+
+@media (max-width: 700px) {
+  .unit-folders {
+    padding: 20px 24px 32px 16px;
+  }
+
+  .unit-folders-grid {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 100px), 1fr));
+    gap: 16px 8px;
+  }
+
+  .unit-folder-button {
+    padding: 6px;
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .unit-folders {
+    animation: none;
+  }
+}

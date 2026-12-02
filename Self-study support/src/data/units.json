@@ -1,0 +1,24 @@
+{
+  "国語": [
+    { "id": "japanese-unit-1", "name": "単元 1（仮）", "chapters": [] },
+    { "id": "japanese-unit-2", "name": "単元 2（仮）", "chapters": [] }
+  ],
+  "数学": [
+    { "id": "math-simultaneous-equations", "name": "連立方程式", "chapters": [] },
+    { "id": "math-unit-1", "name": "単元 1（仮）", "chapters": [] },
+    { "id": "math-unit-2", "name": "単元 2（仮）", "chapters": [] }
+  ],
+  "英語": [
+    { "id": "english-unit-1", "name": "単元 1（仮）", "chapters": [] },
+    { "id": "english-unit-2", "name": "単元 2（仮）", "chapters": [] }
+  ],
+  "理科": [
+    { "id": "science-unit-1", "name": "単元 1（仮）", "chapters": [] },
+    { "id": "science-unit-2", "name": "単元 2（仮）", "chapters": [] }
+  ],
+  "社会": [
+    { "id": "social-studies-unit-1", "name": "単元 1（仮）", "chapters": [] },
+    { "id": "social-studies-unit-2", "name": "単元 2（仮）", "chapters": [] }
+  ]
+}
+

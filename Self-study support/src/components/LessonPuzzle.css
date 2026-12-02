@@ -1,0 +1,96 @@
+/* つなぎ目のあるブロックで教材を並べる */
+.lesson-puzzle {
+  max-width: 570px;
+  padding-bottom: 16px;
+}
+
+.lesson-puzzle-intro {
+  margin: 0 0 18px;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.5;
+  text-shadow: 0 1px 3px rgba(30, 62, 80, 0.3);
+}
+
+.lesson-puzzle-list {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lesson-puzzle-piece {
+  position: relative;
+  margin-top: -2px;
+  filter: drop-shadow(0 3px 2px rgba(60, 73, 76, 0.2));
+}
+
+.lesson-puzzle-piece:focus-within {
+  z-index: 2;
+  outline: 3px solid white;
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+.lesson-puzzle-block {
+  display: block;
+  width: 100%;
+  padding: 5px 5px 13px;
+  border: 0;
+  background: #f9cd32;
+  clip-path: polygon(0 0, 13% 0, 15% 7px, 30% 7px, 32% 0, 100% 0, 100% calc(100% - 10px), 32% calc(100% - 10px), 30% 100%, 15% 100%, 13% calc(100% - 10px), 0 calc(100% - 10px));
+  color: #fff;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.lesson-puzzle-face {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  min-height: 76px;
+  box-sizing: border-box;
+  padding: 12px 18px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-radius: 5px;
+  background: #4096d6;
+  box-shadow: inset 0 2px rgba(255, 255, 255, 0.18), inset 0 -3px rgba(34, 91, 144, 0.2);
+  transition: background-color 160ms ease;
+}
+
+.lesson-puzzle-block:not(:disabled):hover .lesson-puzzle-face { background: #2d86c8; }
+.lesson-puzzle-block:focus-visible { outline: none; }
+.lesson-puzzle-block:disabled { cursor: default; }
+.lesson-puzzle-block:disabled .lesson-puzzle-face { background: #7aa9c7; color: #f7fbfd; }
+.lesson-puzzle-block:disabled .lesson-puzzle-number { background: rgba(255, 255, 255, 0.16); }
+
+.lesson-puzzle-number {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  flex: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.24);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.lesson-puzzle-labels { display: grid; gap: 3px; min-width: 0; }
+.lesson-puzzle-title { font-size: 17px; font-weight: 800; line-height: 1.35; overflow-wrap: anywhere; }
+.lesson-puzzle-detail { font-size: 12px; font-weight: 600; line-height: 1.4; }
+.lesson-puzzle-action { margin-left: auto; font-size: 23px; font-weight: 700; }
+
+@media (max-width: 700px) {
+  .lesson-puzzle-face { min-height: 68px; gap: 9px; padding: 10px; }
+  .lesson-puzzle-title { font-size: 15px; }
+  .lesson-puzzle-number { width: 30px; height: 30px; font-size: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lesson-puzzle-face { transition: none; }
+}

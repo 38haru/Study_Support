@@ -12,6 +12,8 @@ import "./App.css";
 // アニメーション時間（調整可能）
 // 教科切り替え時のアニメーション時間（ミリ秒）
 const subjectCardTransitionDuration = 600;
+// 切り替え時は、つまみをめくってから移動し、最後に戻す
+const subjectSwitchTransitionDuration = 880;
 
 function App() {
   // 状態管理
@@ -128,7 +130,7 @@ function App() {
       leavingSubjectTimer.current = window.setTimeout(() => {
         setLeavingSubject(null);
         leavingSubjectTimer.current = null;
-      }, subjectCardTransitionDuration);
+      }, subjectSwitchTransitionDuration);
     } else {
       clearLeavingSubject();
     }

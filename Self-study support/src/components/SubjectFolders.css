@@ -2,9 +2,11 @@
   /* フォルダー全体の調整用変数 */
   /* タブ幅・重なり幅・右余白・スライド時間（調整可能） */
   --folder-width: 52px;
+  --tab-overhang: 20px;
   --stack-width: 160px;
   --folder-right-gap: 32px;
   --tab-slide-duration: 600ms;
+  --tab-fold-duration: 140ms;
 
   position: absolute;
   inset: 0 auto 0 0;
@@ -47,6 +49,25 @@
 
 .subject-folder-bundle.is-leaving {
   z-index: 1;
+}
+
+/* 右側に戻るタブを前に出し、旧カードの色は退場シートに任せる */
+.subject-folder-bundle.is-leaving.is-trailing {
+  z-index: var(--trailing-layer);
+}
+
+.subject-folder-bundle.is-leaving.is-trailing .subject-folder-sheet {
+  visibility: hidden;
+}
+
+/* つまみを先に折り返してから、束全体を動かす */
+.subject-folder-dock.is-switching .subject-folder-bundle,
+.subject-folder-dock.is-switching .subject-folder-flap {
+  transition-delay: var(--tab-fold-duration);
+}
+
+.subject-folder-dock.is-switching .unit-folders {
+  animation-delay: calc(var(--tab-fold-duration) + var(--tab-slide-duration));
 }
 
 /* 切り替え中に退場する教科シート */
@@ -147,36 +168,50 @@
   pointer-events: none;
 }
 
-.subject-folder::after {
+.subject-folder-flap {
   position: absolute;
   top: var(--label-position);
   left: 0;
   width: calc(var(--folder-width) + 20px);
   height: clamp(90px, 17vh, 128px);
-  content: "";
+  border-radius: 0 28px 28px 0;
+  pointer-events: none;
+  transform-origin: right center;
+  transform-style: preserve-3d;
+  transition:
+    left var(--tab-slide-duration) cubic-bezier(0.22, 0.8, 0.25, 1),
+    border-radius var(--tab-slide-duration) ease;
+}
+
+/* 表と裏の両方に名前を置き、折り返しても鏡文字にならないようにする */
+.subject-folder-face {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
   border: 1px solid rgba(255, 255, 255, 0.34);
   border-left: none;
-  border-radius: 0 28px 28px 0;
+  border-radius: inherit;
   background:
     linear-gradient(90deg, rgba(255, 255, 255, 0.2), transparent 28%),
     var(--folder-color);
   box-shadow:
     inset -3px 0 rgba(255, 255, 255, 0.16),
     4px 4px 8px rgba(58, 43, 25, 0.16);
-  pointer-events: none;
+  backface-visibility: hidden;
+}
+
+.subject-folder-face-back {
+  transform: rotateY(180deg);
 }
 
 /* 教科名ラベル：文字サイズと配置を調整できる部分 */
 .subject-folder-label {
   position: absolute;
-  top: calc(var(--label-position) + clamp(15px, 3vh, 24px));
-  right: -11px;
+  inset: 0;
   z-index: 1;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: calc(var(--folder-width) + 9px);
-  height: clamp(64px, 12vh, 94px);
 
   color: rgba(37, 49, 48, 0.88);
   font-family: "Noto Sans JP", sans-serif;
@@ -198,13 +233,16 @@
   filter: brightness(1.06) saturate(1.05);
 }
 
-.subject-folder-bundle.is-trailing .subject-folder::after,
-.subject-folder-bundle.is-active .subject-folder::after {
-  right: 0;
-  left: auto;
+.subject-folder-bundle.is-trailing .subject-folder-flap,
+.subject-folder-bundle.is-active .subject-folder-flap {
+  left: -20px;
+  border-radius: 28px 0 0 28px;
+}
+
+.subject-folder-bundle.is-trailing .subject-folder-face,
+.subject-folder-bundle.is-active .subject-folder-face {
   border-right: none;
   border-left: 1px solid rgba(255, 255, 255, 0.34);
-  border-radius: 28px 0 0 28px;
   background:
     linear-gradient(270deg, rgba(255, 255, 255, 0.2), transparent 28%),
     var(--folder-color);
@@ -213,10 +251,19 @@
     -4px 4px 8px rgba(58, 43, 25, 0.16);
 }
 
-.subject-folder-bundle.is-trailing .subject-folder-label,
-.subject-folder-bundle.is-active .subject-folder-label {
-  right: auto;
-  left: -11px;
+/* 右側に並ぶつまみを先に裏返し、カードが出切った後で戻す */
+.subject-folder.is-flapping .subject-folder-flap {
+  transform-origin: left center;
+  animation: subject-tab-flap calc(var(--tab-slide-duration) + 2 * var(--tab-fold-duration)) ease-in-out both;
+}
+
+@keyframes subject-tab-flap {
+  0%, 100% {
+    transform: perspective(400px) rotateY(0deg);
+  }
+  15.9%, 84.1% {
+    transform: perspective(600px) translateX(var(--tab-overhang)) rotateY(180deg);
+  }
 }
 
 .subject-folder:hover {
@@ -232,6 +279,7 @@
 @media (max-width: 700px) {
   .subject-folder-dock {
     --folder-width: 42px;
+    --tab-overhang: 15px;
     --stack-width: 110px;
     --folder-right-gap: 24px;
     bottom: 0;
@@ -255,32 +303,35 @@
     );
   }
 
-  .subject-folder::after {
+  .subject-folder-flap {
     width: calc(var(--folder-width) + 15px);
     border-radius: 0 22px 22px 0;
   }
 
   .subject-folder-label {
-    right: -8px;
-    width: calc(var(--folder-width) + 6px);
     font-size: 14px;
   }
 
-  .subject-folder-bundle.is-trailing .subject-folder-label,
-  .subject-folder-bundle.is-active .subject-folder-label {
-    right: auto;
-    left: -8px;
-  }
-
-  .subject-folder-bundle.is-trailing .subject-folder::after,
-  .subject-folder-bundle.is-active .subject-folder::after {
+  .subject-folder-bundle.is-trailing .subject-folder-flap,
+  .subject-folder-bundle.is-active .subject-folder-flap {
+    left: -15px;
     border-radius: 22px 0 0 22px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .subject-folder-bundle,
-  .subject-folder {
+  .subject-folder,
+  .subject-folder-flap {
     transition-duration: 1ms;
+    transition-delay: 0ms !important;
+  }
+
+  .subject-folder.is-flapping .subject-folder-flap {
+    animation: none;
+  }
+
+  .subject-folder-dock.is-switching .unit-folders {
+    animation-delay: 0ms;
   }
 }

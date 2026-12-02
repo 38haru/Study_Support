@@ -1,4 +1,6 @@
 import { subjects } from "../data/subjects";
+import unitsBySubject from "../data/units.json";
+import UnitFolders from "./UnitFolders";
 import "./SubjectFolders.css";
 
 // フォルダー位置とアニメーション設定
@@ -20,7 +22,7 @@ function SubjectFolders({ activeSubject, leavingSubject, onSubjectChange }) {
 
   return (
     // 教科フォルダー表示領域
-    <aside className="subject-folder-dock" aria-label="教科選択">
+    <aside className={`subject-folder-dock ${leavingSubject ? "is-switching" : ""}`} aria-label="教科選択">
       {leavingSubjectData && (
         // 切り替え中の退場シート
         <section
@@ -64,15 +66,29 @@ function SubjectFolders({ activeSubject, leavingSubject, onSubjectChange }) {
               className="subject-folder-sheet"
               aria-label={`${subject.name}のフォルダー`}
               aria-hidden={!isActive}
-            />
+            >
+              {isActive && (
+                <UnitFolders
+                  subjectName={subject.name}
+                  units={unitsBySubject[subject.name] ?? []}
+                />
+              )}
+            </section>
             <button
               type="button"
-              className="subject-folder"
+              className={`subject-folder ${isTrailingTab && leavingSubject ? "is-flapping" : ""}`}
               onClick={() => onSubjectChange?.(subject.name)}
               aria-controls={sheetId}
               aria-current={isActive ? "page" : undefined}
             >
-              <span className="subject-folder-label">{subject.name}</span>
+              <span className="subject-folder-flap">
+                <span className="subject-folder-face">
+                  <span className="subject-folder-label">{subject.name}</span>
+                </span>
+                <span className="subject-folder-face subject-folder-face-back" aria-hidden="true">
+                  <span className="subject-folder-label">{subject.name}</span>
+                </span>
+              </span>
             </button>
           </div>
         );
